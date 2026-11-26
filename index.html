@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tracker · Measure and improve your workday</title>
+<meta name="description" content="A Mac app that tracks where your workday goes, automatically. Built for marketers. Your data stays on your Mac.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231B1A17'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23F2C01E' stroke-width='3'/><path d='M16 10v6l4 3' stroke='%23F2C01E' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+<style>
+  /* Minimal landing page in Tracker's own look: white paper, warm ink, yellow marker for the one key phrase. */
+  :root{
+    --paper:#FFFFFF; --ink:#1B1A17; --soft:#66625A; --line:#EFEDE6; --pale:#F7F5F0;
+    --yellow:#F2C01E; --marker:#FFE27A;
+    --ui:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;
+    padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 0 64px;min-height:100vh;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px}
+  header svg{width:28px;height:28px}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:64px 0 24px}
+  h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+  h1 mark{color:inherit;background:linear-gradient(transparent 60%,var(--marker) 60%);padding:0 .05em}
+  .lede{font-size:clamp(17px,2.2vw,20px);line-height:1.5;color:var(--soft);margin:0 0 36px;max-width:34em}
+  .cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);text-decoration:none;
+    font-weight:600;font-size:17px;padding:15px 24px;border-radius:12px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(242,192,30,.35)}
+  .btn:active{transform:scale(.98)}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn svg{width:18px;height:18px}
+  .req{color:var(--soft);font-size:14px}
+  .letter{max-width:34em;margin:0 0 36px;font-size:clamp(17px,2vw,19px);line-height:1.6;color:var(--soft)}
+  .letter p{margin:0 0 14px}
+  .letter .sign{color:var(--ink);margin-top:22px}
+  .points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:36px;margin-top:72px}
+  .points b{display:block;font-size:16px;margin-bottom:6px}
+  .points p{margin:0;color:var(--soft);font-size:15px;line-height:1.5}
+  footer{color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding-top:20px}
+  @media (max-width:640px){.points{grid-template-columns:1fr;gap:22px;margin-top:48px}main{padding:48px 0 40px}}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <main>
+    <h1>Measure and improve your <mark>workday</mark>.</h1>
+    <div class="letter">
+      <p>Hello.</p>
+      <p>This app tracks your time automatically and shows how and where you spend it. You'll learn patterns and insights about your work that you can understand and improve.</p>
+      <p>The product is in beta. Thank you for taking the time to try it and share feedback. Tracker is forever free for you.</p>
+      <p>All the data about your time stays on your Mac. We will never know where you spent your time, or what you were doing.</p>
+      <p>We do collect anonymous data on how you use the app, to understand what's confusing.</p>
+      <p>Can't wait for you to try this.</p>
+      <p class="sign">Love,<br>Vikra</p>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://github.com/vikravardhan/tracker-releases/releases/latest/download/Tracker.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Download for Mac
+      </a>
+      <span class="req">macOS 14 or later</span>
+    </div>
+  </main>
+</div>
+</body>
+</html>
