@@ -186,7 +186,7 @@ footer{padding-block:56px 28px;background:var(--pale);margin-top:48px}
 .ahr span{position:relative;top:-8px;background:#fff;padding-right:6px}
 .ablk{position:absolute;left:0;right:0;border-radius:8px;padding:6px 12px;line-height:1.35;overflow:hidden;display:flex;flex-direction:column}
 .ablk b{font-size:13px;font-weight:650}
-.ablk span{font-size:12px;color:#5E5A52}
+.ablk span{font-size:12px;color:#5E5A52}.ablk em{font-style:normal}
 .ablk.per b{color:#6B675F}
 .arail{position:absolute;left:-12px;width:5px;border-radius:3px;background:#E9C14A}
 .adet{position:absolute;right:-110px;width:104px;font-size:11px;color:#66625A;padding-left:10px;border-left:2px dotted #C9C4B8}
@@ -223,6 +223,18 @@ footer{padding-block:56px 28px;background:var(--pale);margin-top:48px}
 .pill i{width:8px;height:8px;border-radius:50%}
 .lr{background:var(--y);color:var(--ink);text-decoration:none;font-weight:600;font-size:13px;padding:7px 13px;border-radius:9px;white-space:nowrap}
 @media(max-width:900px){.tl2{grid-template-columns:1fr}.aside{display:none}.sum2{grid-template-columns:1fr}.acal{margin-right:0}.ahr{right:0}.adet{display:none}.ac{grid-template-columns:14px minmax(0,1fr) auto}.ac .pill,.ac>span:last-child{display:none}.mx{grid-template-columns:110px minmax(0,1fr)}.mx>span:last-child{display:none}.anav{padding:10px 14px 0}.actl{display:none}}
+@media(max-width:600px){
+section{padding-block:56px}
+.ab{padding:22px 16px 26px;min-height:0}
+.anav{padding:0 14px}.atabs{gap:16px}.atabs button{font-size:14px}
+.ah mark{white-space:nowrap}
+.ablk em{display:none}.ablk span+span{display:none}
+
+.wkn{font-size:27px;white-space:nowrap}
+.tree{grid-template-rows:repeat(2,96px);gap:4px}.tree div{padding:6px 5px}.tree b{font-size:11px;white-space:nowrap;letter-spacing:-.01em}.tree span{font-size:10.5px}
+.pull>span:first-child{flex-basis:100%}
+.mx{grid-template-columns:96px minmax(0,1fr);gap:10px}.mx em{padding:6px 6px;text-overflow:ellipsis}.mx em+em{color:transparent}
+}
 @media(prefers-reduced-motion:reduce){.ab{animation:none}}
 </style>
 
@@ -365,9 +377,9 @@ footer{padding-block:56px 28px;background:var(--pale);margin-top:48px}
     </div>
     <div class="win"><div class="bar"><i></i><i></i><i></i><b>This week</b></div>
       <div class="pane" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
-        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Focus</p><p class="big">14h</p><p style="margin:8px 0 0;font-size:13px"><mark>+3h 10m</mark> vs baseline</p></div>
-        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Switches / hr</p><p class="big">3.1</p><p class="soft" style="margin:8px 0 0;font-size:13px">down from 4.4</p></div>
-        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Longest focus</p><p class="big">1h 48m</p><p class="soft" style="margin:8px 0 0;font-size:13px">Tue, Writing</p></div>
+        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Focus</p><p class="big wkn">14h</p><p style="margin:8px 0 0;font-size:13px"><mark>+3h 10m</mark> vs baseline</p></div>
+        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Switches / hr</p><p class="big wkn">3.1</p><p class="soft" style="margin:8px 0 0;font-size:13px">down from 4.4</p></div>
+        <div><p class="soft" style="margin:0 0 8px;font-size:13px">Longest focus</p><p class="big wkn">1h 48m</p><p class="soft" style="margin:8px 0 0;font-size:13px">Tue, Writing</p></div>
       </div>
     </div>
   </div>
@@ -425,7 +437,7 @@ const y=h=>(h-H0)*PX;let s='';
 for(let h=H0;h<=H1;h++)s+=`<div class="ahr" style="top:${y(h)}px"><span>${h>12?h-12:h} ${h>=12?'PM':'AM'}</span></div>`;
 const fm=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return `${H>12?H-12:H}:${String(M).padStart(2,'0')} ${H>=12?'PM':'AM'}`};
 const S=[[8.67,9.92,'Writing for Newsletter','nl','1h 15m · 1h 08m writing','1 detour · 1 focus stretch'],[9.97,10.2,'','none'],[10.25,11.5,'Research for Client: Acme','acme','1h 15m · 1h 02m research','2 detours · 2 focus stretches'],[11.55,12.08,'Communication','none','32m'],[12.1,12.95,'Personal','per'],[13,13.67,'Meetings for Client: Acme','acme','40m'],[13.75,15.33,'Writing for Newsletter','nl','1h 35m · 1h 24m writing','2 detours · 2 focus stretches'],[15.4,16.5,'Design for Podcast launch','pod','1h 06m · 58m design','1 focus stretch'],[16.55,16.9,'Social browsing','none']];
-S.forEach(b=>{const t=y(b[0])+2,hh=y(b[1])-y(b[0])-4,per=b[3]=='per';s+=`<div class="ablk${per?' per':''}" style="top:${t}px;height:${hh}px;background:${per?'#F6F4EF':PC[b[3]]}">${b[2]&&hh>20?`<b>${b[2]}</b>`:''}${b[4]&&hh>44?`<span>${fm(b[0])} – ${fm(b[1])} · ${b[4]}</span>`:''}${b[5]&&hh>64?`<span>${b[5]}</span>`:''}</div>`});
+S.forEach(b=>{const t=y(b[0])+2,hh=y(b[1])-y(b[0])-4,per=b[3]=='per';s+=`<div class="ablk${per?' per':''}" style="top:${t}px;height:${hh}px;background:${per?'#F6F4EF':PC[b[3]]}">${b[2]&&hh>20?`<b>${b[2]}</b>`:''}${b[4]&&hh>44?`<span>${fm(b[0])} – ${fm(b[1])}<em> · ${b[4]}</em></span>`:''}${b[5]&&hh>64?`<span>${b[5]}</span>`:''}</div>`});
 [[8.75,9.85],[10.3,10.85],[11,11.45],[13.8,14.6],[14.7,15.3],[15.45,16.2]].forEach(f=>s+=`<div class="arail" style="top:${y(f[0])}px;height:${y(f[1])-y(f[0])}px"></div>`);
 [[9.3,'Slack 3m'],[10.9,'LinkedIn feed 4m'],[14.62,'Gmail 2m']].forEach(d=>s+=`<div class="adet" style="top:${y(d[0])-8}px">${d[1]}</div>`);
 cal.style.height=y(H1)+'px';cal.innerHTML=s;
