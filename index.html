@@ -139,11 +139,12 @@ summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:fl
 summary::after{content:"+";color:var(--soft);font-weight:400}
 details[open] summary::after{content:"–"}
 details p{color:var(--soft);margin:10px 0 0;max-width:38em}
-.end{text-align:center;background:var(--pale)}
+.end{text-align:center;padding:24px max(2vw,16px)}
+.end .in{background:#FCF8EB;border-radius:32px;max-width:1080px;padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px)}
 .end h2{margin-inline:auto}
 .end .cta{justify-content:center;margin-top:28px}
 footer{font-size:14px;color:var(--soft);padding-block:28px}
-footer{padding-block:56px 28px}
+footer{padding-block:56px 28px;background:var(--pale);margin-top:48px}
 .by{color:var(--ink);text-decoration:none}.by:hover{text-decoration:underline}
 .fcols{display:grid;grid-template-columns:3fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .fcols p{margin:10px 0 0;font-size:14px}
