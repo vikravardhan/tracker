@@ -4,6 +4,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Automatic time tracker for marketers on Mac. See where your focus went, what stole it, and how to improve your work patterns. Private: your data never leaves your Mac.">
 <meta property="og:title" content="Time Compass · Automatic Time Tracker for Marketers">
+<meta property="og:description" content="Automatic time tracker for marketers on Mac. See where your focus went and what broke it. Your data never leaves your Mac.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timecompass.co/">
+<meta property="og:image" content="https://timecompass.co/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://timecompass.co/og.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* VOICE occasion, calm product landing page
@@ -218,7 +226,7 @@ html{scroll-snap-type:y proximity}
 .hb div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 .hb i{width:100%;border-radius:4px}
 .hb small{font-size:11px;color:#66625A}
-.pull{font-size:14.5px;margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+.pull{font-size:14.5px;margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .mx{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:14px;align-items:center;padding:6px 0;font-size:13.5px}
 .mx i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
 .mx div{display:flex;gap:3px;height:28px}
@@ -260,7 +268,7 @@ section{padding-block:56px}
   <h1 class="hl">Automatic Time Tracker for <mark>Marketers</mark></h1>
   <p class="lede">Time Compass quietly watches your Mac and identifies actionable time management and work patterns. It's fully automatic, private, and built to improve your relationship with time.</p>
   <div class="cta" id="download">
-    <a class="btn" href="https://github.com/vikravardhan/tracker-releases/releases/latest/download/Time-Compass.dmg"><svg><use href="#dl"/></svg>Download free for Mac</a><span class="req">Free forever for beta users · macOS 14 or later</span>
+    <a class="btn" href="https://github.com/vikravardhan/tracker-releases/releases/latest/download/Time-Compass.dmg"><svg><use href="#dl"/></svg>Download for Mac</a><span class="req">macOS 14 or later</span>
   </div>
 
   <div class="app shot" aria-label="Time Compass app">
@@ -296,17 +304,23 @@ section{padding-block:56px}
         <p class="sh"><b>Context switching</b><span class="soft">last 30 days</span></p>
         <p class="sent">You switch least <mark>between 9am and 11am</mark>, about 2 an hour. <span class="g">Afternoons run near 5.</span></p>
         <div class="hb" id="hb"></div>
-        <p class="pull"><span class="soft">What pulls you away</span> <b>Slack</b> <span class="soft">96 times</span> <b>Gmail</b> <span class="soft">61</span> <b>X feed</b> <span class="soft">44</span></p>
+        <p class="pull"><span class="soft">What pulls you away</span> <b style="display:inline-flex;align-items:center;gap:6px;margin-left:6px"><img src="icons/slack.com.png" alt="" style="width:16px;height:16px;border-radius:4px">Slack</b> <span class="soft">96 times</span> <b style="display:inline-flex;align-items:center;gap:6px;margin-left:6px"><img src="icons/gmail.com.png" alt="" style="width:16px;height:16px;border-radius:4px">Gmail</b> <span class="soft">61</span> <b style="display:inline-flex;align-items:center;gap:6px;margin-left:6px"><img src="icons/x.com.png" alt="" style="width:16px;height:16px;border-radius:4px">X feed</b> <span class="soft">44</span></p>
         <p class="sh" style="margin-top:26px"><b>Where each project's time goes</b><span class="soft">last 30 days</span></p>
         <div id="mix"></div>
       </div>
     </div>
     <div class="hp ab" hidden>
-      <p class="cap">LAST 7 DAYS</p>
-      <p class="ah">Help us get your week right</p>
+      <p class="qtabs" style="display:flex;gap:22px;margin:0 0 22px;font-size:15px"><a href="#" data-at="r" style="text-decoration:none;color:inherit;font-weight:650;border-bottom:3px solid #FFE27A;padding-bottom:4px">Rules</a><a href="#" data-at="q" style="text-decoration:none;color:#66625A;padding-bottom:4px;border-bottom:3px solid transparent">Questions <span style="display:inline-block;background:#F1EFE8;border-radius:999px;padding:0 7px;font-size:12px;color:#1B1A17">2</span></a></p>
+      <div id="aq" hidden>
+      <p class="ah">A few things we weren't sure about</p>
       <p class="asub">We guessed these. Check each one and we'll remember.</p>
-      <p class="prog"><i style="width:40%"></i></p><p class="soft" style="font-size:13px;margin:6px 0 18px">2 of 5 checked</p>
+      <div id="qs"></div>
+      </div>
+      <div id="ar">
+      <p class="ah" style="display:flex;align-items:center;gap:10px"><i style="width:12px;height:12px;border-radius:50%;background:#D5E4F3;filter:saturate(1.5);display:inline-block"></i>Client: Acme <span class="soft" style="font-size:20px">▾</span></p>
+      <p class="asub">4 rules · 7h 23m this week. When we see these, we put the time in Client: Acme.</p>
       <div id="acc"></div>
+      </div>
     </div>
   </div>
 </div></header>
@@ -325,9 +339,9 @@ section{padding-block:56px}
         <p style="margin:0 0 14px;font-size:20px;font-weight:650">Writing <span class="soft" style="font-weight:400">for</span> Newsletter</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px"><span class="chip y">Focus · 38 min</span><span class="chip">Google Docs</span><span class="chip">Issue #42 draft</span></div>
         <div class="lines">
-          <div><span class="ic" style="background:#4285F4">D</span><span>Writing</span><b>1h 34m</b></div>
-          <div><span class="ic" style="background:#0A66C2">in</span><span>Research</span><b>52m</b></div>
-          <div><span class="ic" style="background:#E01E5A">S</span><span>Communication</span><b>41m</b></div>
+          <div><img class="ic" src="icons/docs.png" alt="" style="background:#fff;object-fit:contain;padding:2px;border:1px solid #EFEDE6"><span>Writing</span><b>1h 34m</b></div>
+          <div><img class="ic" src="icons/linkedin.com.png" alt="" style="background:#fff;object-fit:contain;padding:2px;border:1px solid #EFEDE6"><span>Research</span><b>52m</b></div>
+          <div><img class="ic" src="icons/slack.com.png" alt="" style="background:#fff;object-fit:contain;padding:2px;border:1px solid #EFEDE6"><span>Communication</span><b>41m</b></div>
         </div>
       </div>
     </div>
@@ -336,7 +350,7 @@ section{padding-block:56px}
   <div class="feat r">
     <div class="txt">
       <h3>Understands your life as a marketer</h3>
-      <p>Other trackers mark social media as distraction. Time Compass knows if you're scrolling endlessly, it's probably research.</p>
+      <p>Other trackers call LinkedIn and X distractions. Time Compass knows they're part of your job. Scrolling gets its own label, so you see it without being judged.</p>
     </div>
     <div class="win"><div class="bar"><i></i><i></i><i></i><b>Today's activities</b></div>
       <div class="pane lines" id="acts"></div>
@@ -347,7 +361,7 @@ section{padding-block:56px}
     <div class="txt">
       <h3>Learn your time distribution</h3>
       <p>Make dedicated projects for clients, side hustles or campaigns. Time Compass follows clues across apps and websites, and puts your time where it belongs.</p>
-      <p>If it's wrong, one click sets it right and never repeats the same mistakes.</p>
+      <p>If it's wrong, one click sets it right. Say “every time”, and we won't make that mistake again.</p>
     </div>
     <div class="win"><div class="bar"><i></i><i></i><i></i><b>Fix a session</b></div>
       <div class="pane">
@@ -357,7 +371,7 @@ section{padding-block:56px}
           <div><p class="soft" style="margin:0 0 5px;font-size:12px">Activity</p><span class="chip" style="width:100%">Research</span></div>
           <div><p class="soft" style="margin:0 0 5px;font-size:12px">Project</p><span class="chip" style="width:100%"><span class="dot" style="background:var(--sky);margin:0"></span>Client: Acme</span></div>
         </div>
-        <div style="background:#FFF8DC;border-radius:10px;padding:12px 14px;font-size:14px">Saved. You were on this page 3 more times today. <b>Fix all 3</b></div>
+        <div style="background:#FFF8DC;border-radius:10px;padding:12px 14px;font-size:14px"><p style="margin:0 0 10px">Always put <b>linkedin.com/company/acme</b> in <b>Client: Acme</b>?</p><span style="display:inline-block;background:var(--yellow,#F2C01E);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;margin-right:8px">Yes, every time</span><span style="display:inline-block;border:1px solid #E6E2D8;background:#fff;border-radius:8px;padding:6px 12px;font-size:13px">Just this once</span></div>
       </div>
     </div>
   </div>
@@ -373,6 +387,32 @@ section{padding-block:56px}
         <p class="soft" style="margin:0;font-size:14px">Average focus per hour, last 30 days</p>
         <div class="bars" id="bars"></div>
         <div class="ax"><span>8 am</span><span>12 pm</span><span>4 pm</span><span>7 pm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="feat">
+    <div class="txt">
+      <h3>Pulls you back when you drift</h3>
+      <p>Every hour, a small check-in shows what you just did and asks how productive it felt. Over time, you'll see which hours really work for you.</p>
+    </div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><b>Check-in</b></div>
+      <div class="pane" style="padding:0">
+        <div style="padding:20px 22px 14px;background:linear-gradient(#F1D6C9,rgba(241,214,201,.35) 60%,#fff)">
+          <p style="margin:0 0 10px;font-weight:650;font-size:17px">In the last hour</p>
+          <div style="display:flex;height:12px;border-radius:4px;overflow:hidden;background:#fff"><i style="flex:38;background:#F1D6C9;filter:saturate(1.6)"></i><i style="flex:6;background:#D5E4F3;filter:saturate(1.6)"></i><i style="flex:12;background:#F1D6C9;filter:saturate(1.6)"></i><i style="flex:4;background:#EFEDE6"></i></div>
+          <div style="display:flex;margin-top:3px"><i style="flex:32;height:3px;background:#F2C01E;border-radius:2px"></i><i style="flex:28"></i></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#A39E93;margin-top:4px"><span>10:00</span><span>10:30</span><span>11:00</span></div>
+        </div>
+        <div style="padding:6px 22px 20px;font-size:14px">
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Writing</span><span class="soft">44m</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Communication</span><span class="soft">9m</span></div>
+          <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Research</span><span class="soft">5m</span></div>
+          <p style="margin:12px 0 14px"><mark><b>32 min in focus</b></mark> <span class="soft">· 4 switches</span></p>
+          <p style="margin:0 0 8px;font-weight:650">How productive did it feel?</p>
+          <div style="display:flex;gap:4px"><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">0</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">1</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">2</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">3</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">4</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">5</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">6</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;background:#1B1A17;color:#fff;font-weight:600">7</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">8</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">9</span><span style="flex:1;text-align:center;height:30px;line-height:30px;border-radius:7px;font-size:12px;border:1px solid #EFEDE6">10</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#A39E93;margin-top:4px"><span>Not at all</span><span>Very</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -414,7 +454,8 @@ section{padding-block:56px}
 
 <section id="faq" style="padding-top:0"><div class="in faq">
   <h2>Questions</h2>
-  <details><summary>Is it free?</summary><p>Yes. Download it during the beta and it's yours free, forever. Later, Time Compass will become a paid app for new users, but never for you.</p></details>
+  <details><summary>How much does it cost?</summary><p>Time Compass is $49, one time. No subscription. Try everything free for 7 days first, no card needed.</p></details>
+  <details><summary>What happens after the 7 days?</summary><p>Your free week stays yours to look at, forever. Tracking continues for 7 more days so nothing is missed. Buy once to unlock those days and keep going.</p></details>
   <details><summary>Do I have to start and stop timers?</summary><p>No. Time Compass tracks automatically from the moment you open it. You only step in to fix a label, and that's one click.</p></details>
   <details><summary>Can anyone see my data?</summary><p>No. Everything about your day is stored only on your Mac. We can't see it.</p></details>
   <details><summary>What permissions does it ask for?</summary><p>Just two. Accessibility, so it can see which app and window you're in. And your browser will ask once if it can share the page address, so sites get the right label and private windows are skipped. That's it. No camera, no microphone, no screen recording.</p></details>
@@ -426,7 +467,7 @@ section{padding-block:56px}
 
 <section class="end"><div class="in">
   <h2>Know where your day goes.<br>Then make it better.</h2>
-  <div class="cta"><a class="btn" href="https://github.com/vikravardhan/tracker-releases/releases/latest/download/Time-Compass.dmg"><svg><use href="#dl"/></svg>Download free for Mac</a><span class="req">Free forever for beta users · macOS 14 or later</span></div>
+  <div class="cta"><a class="btn" href="https://github.com/vikravardhan/tracker-releases/releases/latest/download/Time-Compass.dmg"><svg><use href="#dl"/></svg>Download for Mac</a><span class="req">macOS 14 or later</span></div>
 </div></section>
 
 <footer><div class="in">
@@ -459,14 +500,17 @@ const HB=[4,2,2,3,5,6,5,4,5,6],hl=['8a','9a','10a','11a','12p','1p','2p','3p','4
 document.getElementById('hb').innerHTML=HB.map((v,i)=>`<div><small>${v}</small><i style="height:${v/6*100}%;background:${i==1||i==2?'#E9C14A':'#E4E0D6'}"></i><small>${hl[i]}</small></div>`).join('');
 const MX=[['Newsletter','nl',[['Writing 64%',64],['Research 18%',18],['',18]],'46h 20m'],['Client: Acme','acme',[['Campaigns 34%',34],['Meetings 22%',22],['Analysis 20%',20],['',24]],'31h 05m'],['Podcast launch','pod',[['Design 48%',48],['Video Editing 30%',30],['',22]],'18h 40m']];
 document.getElementById('mix').innerHTML=MX.map(m=>`<div class="mx"><span><i style="background:${PC[m[1]]};filter:saturate(1.5)"></i>${m[0]}</span><div>${m[2].map((p,j)=>`<em style="flex:${p[1]};background:${['#E8D28E','#EEDFAF','#F3E9CB','#FAF6EA'][j]}">${p[0]}</em>`).join('')}</div><span class="soft">${m[3]}</span></div>`).join('');
-const C=[['Acme Q1 launch plan','docs.google.com · 1h 20m','Planning','Client: Acme','acme'],['#podcast-guests','Slack · 48m','Communication','Podcast launch','pod'],['Weekly metrics','Google Sheets · 35m','Analysis','Newsletter','nl']];
-document.getElementById('acc').innerHTML=C.map(c=>`<div class="ac"><span class="soft">▸</span><span><b>${c[0]}</b><br><span class="soft" style="font-size:12.5px">${c[1]}</span></span><span class="pill">${c[2]}</span><span class="pill"><i style="background:${PC[c[4]]};filter:saturate(1.5)"></i>${c[3]}</span><a class="lr" href="#" onclick="return false">Looks right</a><span class="soft">⋯</span></div>`).join('');
+const Q=[['#podcast-guests','Slack · 48m','Communication','Podcast launch','pod'],['Weekly metrics','Google Sheets · 35m','Analysis','Newsletter','nl']];
+document.getElementById('qs').innerHTML=Q.map(c=>`<div class="ac"><span class="soft">▸</span><span><b>${c[0]}</b><br><span class="soft" style="font-size:12.5px">${c[1]}</span></span><span class="pill">${c[2]}</span><span class="pill"><i style="background:${PC[c[4]]};filter:saturate(1.5)"></i>${c[3]}</span><a class="lr" href="#" onclick="return false">Looks right</a><span class="soft">⋯</span></div>`).join('');
+document.querySelectorAll('[data-at]').forEach(t=>t.onclick=e=>{e.preventDefault();const q=t.dataset.at=='q';document.getElementById('aq').hidden=!q;document.getElementById('ar').hidden=q;document.querySelectorAll('[data-at]').forEach(x=>{const on=x===t;x.style.fontWeight=on?'650':'400';x.style.color=on?'inherit':'#66625A';x.style.borderBottomColor=on?'#FFE27A':'transparent'})});
+const C=[['Website contains <b>acme.com</b>','Any activity','3h 10m',80],['Window title contains <b>Acme</b>','Any activity','2h 05m',53],['Doc <b>Acme Q1 launch plan</b>','Planning','1h 20m',34],['Slack channel <b>#acme-team</b>','Communication','48m',20]];
+document.getElementById('acc').innerHTML=C.map(c=>`<div class="ac" style="grid-template-columns:minmax(0,1fr) auto 140px"><span style="font-weight:400">${c[0]}</span><span class="pill">${c[1]}</span><span style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><i style="display:inline-block;height:5px;width:${c[3]}px;border-radius:3px;background:#D5E4F3;filter:saturate(1.6)"></i><span class="soft" style="font-size:13px">${c[2]}</span></span></div>`).join('');
 const tb=[...document.querySelectorAll('#htabs button')],hp=[...document.querySelectorAll('.hp')];
 tb.forEach((b,i)=>b.addEventListener('click',()=>{tb.forEach((x,j)=>x.classList.toggle('on',j==i));hp.forEach((p,j)=>p.hidden=j!=i)}));
 const V=[30,78,92,60,35,22,40,55,48,30,18,10];
 document.getElementById('bars').innerHTML=V.map((v,i)=>`<div class="${i==1||i==2?'f':''}" style="height:${v}%"></div>`).join('');
-const A=[['Writing','Google Docs, Notion','2h 58m','#4285F4','D'],['Research','LinkedIn, competitor sites','1h 12m','#0A66C2','in'],['Posting','X compose, LinkedIn post','24m','#111','X'],['Social browsing','Feeds','31m','#FF4500','r'],['Campaigns','Meta Ads Manager','46m','#0866FF','M'],['Analysis','GA4, Sheets','38m','#F9AB00','A'],['Design','Canva, Figma','1h 10m','#7D2AE8','C']];
-document.getElementById('acts').innerHTML=A.map(a=>`<div><span class="ic" style="background:${a[3]}">${a[4]}</span><span>${a[0]} <span class="soft" style="font-size:13px">· ${a[1]}</span></span><b>${a[2]}</b></div>`).join('');
+const A=[['Writing','Google Docs, Notion','2h 58m','docs.png'],['Research','LinkedIn, competitor sites','1h 12m','linkedin.com.png'],['Posting','X compose, LinkedIn post','24m','x.com.png'],['Social browsing','Feeds','31m','reddit.com.png'],['Campaigns','Meta Ads Manager','46m','meta.com.png'],['Analysis','GA4, Sheets','38m','analytics.png'],['Design','Canva, Figma','1h 10m','canva.com.png']];
+document.getElementById('acts').innerHTML=A.map(a=>`<div><img class="ic" src="icons/${a[3]}" alt="" style="background:#fff;object-fit:contain;padding:2px;border:1px solid #EFEDE6"><span>${a[0]} <span class="soft" style="font-size:13px">· ${a[1]}</span></span><b>${a[2]}</b></div>`).join('');
 const steps=[...document.querySelectorAll('.feat')],stage=document.getElementById('stage'),dots=document.getElementById('dots');
 steps.forEach(st=>{st.className='step';const w=st.querySelector('.win').cloneNode(true);stage.appendChild(w);dots.insertAdjacentHTML('beforeend','<i></i>')});
 const wins=[...stage.querySelectorAll('.win')],ds=[...dots.children];
