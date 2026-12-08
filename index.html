@@ -174,7 +174,10 @@ footer{padding-block:56px 28px;background:var(--pale);margin-top:48px}
 .tour{margin-top:0}
 .stage{order:-1;top:0;height:100svh;align-content:center;padding-block:24px}
 .sw>.txt{display:block;margin-bottom:22px}
-.step{min-height:62svh;visibility:hidden}
+.step{min-height:62svh;visibility:hidden;scroll-snap-align:center;scroll-snap-stop:always}
+html.snap{scroll-snap-type:y mandatory}
+.tour{scroll-snap-align:start}
+.stage>.sw{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .step>*{display:none}
 .dots{display:none}
 }
@@ -527,5 +530,9 @@ let cur=0,tick=0;
 const pick=()=>{tick=0;const mid=innerHeight/2;let best=0,bd=1e9;steps.forEach((s,i)=>{const t=matchMedia('(max-width:820px)').matches?s.getBoundingClientRect():s.querySelector('.txt').getBoundingClientRect(),d=Math.abs(t.top+t.height/2-mid);if(d<bd){bd=d;best=i}});if(best!=cur){cur=best;show(best)}};
 addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(pick)},{passive:true});
 addEventListener('resize',pick);pick();
+// Phones: one feature per swipe while the features are pinned (founder, 2026-12-08)
+const tourEl=document.querySelector('.tour'),mqs=matchMedia('(max-width:820px)'),rms=matchMedia('(prefers-reduced-motion:reduce)');let st=0;
+const snap=()=>{st=0;const r=tourEl.getBoundingClientRect();document.documentElement.classList.toggle('snap',mqs.matches&&!rms.matches&&r.top<-2&&r.bottom>=innerHeight)};
+addEventListener('scroll',()=>{if(!st)st=requestAnimationFrame(snap)},{passive:true});addEventListener('resize',snap);snap();
 
 }</script>
