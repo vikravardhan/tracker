@@ -1,0 +1,21 @@
+# Time Compass
+
+> Time Compass is the automatic time tracker for marketers on Mac. Private, and $49 once.
+
+Time Compass is a native macOS app (macOS 14 or later) for marketers, solo founders and content creators. It tracks the apps, websites and pages you use automatically, with no timers, and turns them into sessions of work labelled by activity (Writing, Design, Research, Campaigns, Analysis, Communication, Meetings, Social browsing and more) and by project. It shows focus time, context switching and when you work best. Unlike generic trackers, it treats LinkedIn, X and YouTube as part of a marketer's work, and labels posting, research and feed scrolling separately.
+
+Everything you track stays on your Mac and is never uploaded. Private browser windows are never recorded. It reads page addresses in Chrome, Safari, Arc, Dia and Helium.
+
+Price: $49, one-time purchase, no subscription, after a 7-day free trial with no card needed (as of December 2026).
+
+## Pages
+
+- [Home](https://timecompass.co/): what Time Compass does, features, privacy, FAQ, download
+- [About](https://timecompass.co/about.html): what it is, who it's for, who makes it
+- [Privacy](https://timecompass.co/privacy.html): exactly what data stays on your Mac and what we collect
+- [Terms](https://timecompass.co/terms.html): trial, purchase and use
+
+## Contact
+
+- Email: vikra@timecompass.co
+- X/Twitter: https://x.com/TimeCompassApp
