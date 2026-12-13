@@ -13,6 +13,8 @@ Price: $49, one-time purchase, no subscription, after a 7-day free trial with no
 - [Home](https://timecompass.co/): what Time Compass does, features, privacy, FAQ, download
 - [About](https://timecompass.co/about.html): what it is, who it's for, who makes it
 - [Best time tracking apps for Mac (2027)](https://timecompass.co/best-time-tracker-mac.html): honest comparison of 8 Mac trackers, by the maker of Time Compass
+- [Time tracker for freelancers](https://timecompass.co/time-tracker-for-freelancers.html): time per client, focus patterns, private
+- [RescueTime alternative](https://timecompass.co/rescuetime-alternative.html): RescueTime vs Time Compass
 - [Privacy](https://timecompass.co/privacy.html): exactly what data stays on your Mac and what we collect
 - [Terms](https://timecompass.co/terms.html): trial, purchase and use
 
